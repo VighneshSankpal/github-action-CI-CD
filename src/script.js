@@ -65,7 +65,7 @@ function showRandomJoke() {
 
 
 if (typeof document !== "undefined") {
-  const btnHit = document.getElementById("btnHit");
+  const btnHit = document.getElementById("btnHitt");
   if (btnHit) {
 
     btnHit.addEventListener("click", showRandomJoke);
