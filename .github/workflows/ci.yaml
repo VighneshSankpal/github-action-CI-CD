@@ -1,4 +1,4 @@
-name: CI 
+name: CICD
 
 on:
   push:
@@ -20,3 +20,38 @@ jobs:
 
       - name: run test cases
         run: node --test
+  
+  deploy:
+    needs: test 
+
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read 
+      pages: write
+      id-token: write
+
+    environment: 
+      name: github-pages
+      url: ${{ steps.deployments.outputs.page_url }}
+
+    steps:
+      - name: get the code
+        uses: actions/checkout@v6
+
+      # - name: Kepp only the website
+      #   run: |
+      #     mkdir public
+      #     cp src
+
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v5
+
+        with: 
+          path: src
+
+      - name: Deploy to github pages 
+        id: deployment
+        uses: actions/deploy-page@v5
+
+
+
