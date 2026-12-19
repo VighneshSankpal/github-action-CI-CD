@@ -50,8 +50,8 @@ jobs:
           path: src
 
       - name: Deploy to github pages 
-        id: deployment
-        uses: actions/deploy-page@v5
+        id: deployments
+        uses: actions/deploy-pages@v5
 
 
 
