@@ -23,7 +23,7 @@
 const JOCKS = [
   "Do you know who is the smarted one in the world? \n Off course she your spouse!",
   "Why Cars never fly? \n because the can run...",
-  "Men have only one job, to do all jobs"
+  "Men have only one job, to do all jobs",
   "This is my joke big boy"
 ];
 
@@ -65,7 +65,7 @@ function showRandomJoke() {
 
 
 if (typeof document !== "undefined") {
-  const btnHit = document.getElementById("btnHit");
+  const btnHit = document.getElementById("btnHitt");
   if (btnHit) {
 
     btnHit.addEventListener("click", showRandomJoke);
