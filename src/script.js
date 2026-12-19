@@ -23,25 +23,55 @@
 const JOCKS = [
   "Do you know who is the smarted one in the world? \n Off course she your spouse!",
   "Why Cars never fly? \n because the can run...",
-  "Men have only one job, to do all jobs"
+  "Men have only one job, to do all jobs",
+  
 ];
+
+const joke_craked = new Set()
+
+
 
 function getJoke(index) {
   return JOCKS[index] || "No joke found!";
 }
 
-function showRandomJoke() {
-  const index = Math.floor(Math.random() * JOCKS.length);
-  document.getElementById("joke").textContent = getJoke(index);
+
+
+function pickNextJokeIndex(seen, total, randomFn = Math.random) {
+  if (seen.size >= total) {
+    return null;
+  }
+
+  let index = Math.floor(randomFn() * total);
+  while (seen.has(index)) {
+    index = Math.floor(randomFn() * total);
+  }
+
+  seen.add(index);
+  return index;
 }
+
+function showRandomJoke() {
+  const jock_section = document.getElementById("joke");
+  const index = pickNextJokeIndex(joke_craked, JOCKS.length);
+
+  if (index === null) {
+    jock_section.textContent = "No New Jocks present..";
+    return;
+  }
+
+  jock_section.textContent = getJoke(index);
+}
+
 
 if (typeof document !== "undefined") {
   const btnHit = document.getElementById("btnHit");
   if (btnHit) {
+
     btnHit.addEventListener("click", showRandomJoke);
   }
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { JOCKS, getJoke };
+  module.exports = { JOCKS, getJoke,pickNextJokeIndex };
 }

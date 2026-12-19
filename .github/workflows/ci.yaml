@@ -1,0 +1,22 @@
+name: CI 
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: get the code
+        uses: actions/checkout@v6
+
+      - name: set up Node.js
+        uses: actions/setup-node@v7
+
+        with:
+          node-version: 24
+
+      - name: run test cases
+        run: node --test
