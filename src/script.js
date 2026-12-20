@@ -25,6 +25,7 @@ const JOCKS = [
   "Why Cars never fly? \n because the can run...",
   "Men have only one job, to do all jobs",
   "This is my joke big boy"
+  "Shreyash patil."
 ];
 
 const joke_craked = new Set()
