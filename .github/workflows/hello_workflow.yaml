@@ -27,4 +27,4 @@ jobs:
 
       - name: get data
         run: |
-          echo "${<README.md}"
+          echo "${cat README.md }"
