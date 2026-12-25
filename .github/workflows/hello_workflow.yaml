@@ -1,0 +1,19 @@
+name: Print Hello
+
+on:
+  push:
+    branches:
+      - docker-learn
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say Hello
+        run: echo "Hello from Github Actions!"
+
+      - name: Show details
+        run: |
+          echo "Branch : $GITHUB_REF_NAME"
+          echo "Pushed by: $GITHUB_ACTOR"
+          date
