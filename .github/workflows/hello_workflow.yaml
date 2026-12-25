@@ -17,3 +17,14 @@ jobs:
           echo "Branch : $GITHUB_REF_NAME"
           echo "Pushed by: $GITHUB_ACTOR"
           date
+
+  print-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: get code
+        uses: actions/checkout@v7
+
+      - name: get data
+        run: |
+          echo "${<README.md}"
